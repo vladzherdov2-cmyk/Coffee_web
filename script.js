@@ -4,7 +4,7 @@ const nav = document.querySelector('.nav');
 menuToggle?.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'О��крыть меню');
+  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 });
 
 nav?.querySelectorAll('a').forEach((link) => {
@@ -14,6 +14,25 @@ nav?.querySelectorAll('a').forEach((link) => {
     menuToggle?.setAttribute('aria-label', 'Открыть меню');
   });
 });
+
+// Change the header call-to-action to reservations and point it to the contact details.
+const headerAction = document.querySelector('.header-order');
+if (headerAction) {
+  headerAction.href = '#contacts';
+  const arrow = headerAction.querySelector('span');
+  headerAction.textContent = 'Записаться ';
+  if (arrow) {
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    headerAction.append(arrow);
+  }
+  headerAction.setAttribute('aria-label', 'Записаться и перейти к контактам');
+}
+
+// Remove the secondary story link from the hero and repair the ticker's replacement glyph.
+document.querySelector('.hero-actions .text-link')?.remove();
+const ticker = document.querySelector('.ticker-track');
+if (ticker) ticker.innerHTML = ticker.innerHTML.replaceAll('��', '✳');
 
 document.querySelectorAll('.filter').forEach((button) => {
   button.addEventListener('click', () => {
